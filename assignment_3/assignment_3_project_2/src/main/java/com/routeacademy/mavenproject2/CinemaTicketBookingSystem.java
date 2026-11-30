@@ -92,7 +92,7 @@ public class CinemaTicketBookingSystem {
                         }
                         int totalSeats = MaxRows*MaxColumns;
                         int bookedSeats = totalSeats - freeSeats;
-                        if(((double)(bookedSeats/totalSeats))>=.8)
+                        if(((double)bookedSeats/totalSeats)>=.8)
                             System.out.println("Almost Full, Hurry up and book");
                         System.out.println("Number of free seats is "+freeSeats);
                         System.out.println("Number of booked seats is "+(bookedSeats));
@@ -114,13 +114,12 @@ public class CinemaTicketBookingSystem {
             System.out.print((i+1)+"."+movieNames[i]+" ");
         }
         System.out.println("");
-        movieIndex = input.nextInt()-1;
+        movieIndex = readInt("Choose Movie:") - 1;
         if (movieIndex < 0 || movieIndex >= movieNames.length) {
             System.out.println("Invalid Movie.");
             return false;
         }
-        System.out.println("Enter Seat Number:");
-        int number = input.nextInt();
+        int number = readInt("Enter Seat Number:");
         row = (number/10)-1;
         column = (number%10)-1;
         if(number < 11 || number > 56
@@ -132,5 +131,15 @@ public class CinemaTicketBookingSystem {
             return true;
         }
             
+    }
+    public static int readInt(String message) {
+        System.out.println(message);
+
+        while (!input.hasNextInt()) {
+            System.out.println("Please enter a valid number.");
+            input.next();
+        }
+
+        return input.nextInt();
     }
 }
