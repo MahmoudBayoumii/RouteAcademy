@@ -8,7 +8,6 @@ public class CinemaTicketBookingSystem {
     static int row = 0;  //row starts at 1 and in array will be 0
     static int column = 0;
     static int movieIndex = 0;
-            ;
     static Scanner input = new Scanner(System.in);
     static String[] movieNames = {"Superman","Avatar","Minecraft","Inside Out","F1"};
     public static void main(String[] args) {
@@ -93,7 +92,7 @@ public class CinemaTicketBookingSystem {
                         }
                         int totalSeats = MaxRows*MaxColumns;
                         int bookedSeats = totalSeats - freeSeats;
-                        if((double)(bookedSeats/totalSeats)>=.8)
+                        if(((double)(bookedSeats/totalSeats))>=.8)
                             System.out.println("Almost Full, Hurry up and book");
                         System.out.println("Number of free seats is "+freeSeats);
                         System.out.println("Number of booked seats is "+(bookedSeats));
