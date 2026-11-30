@@ -39,15 +39,28 @@ public class CinemaTicketBookingSystem {
             user_choice = input.nextInt();
             switch(user_choice){
                 case 1:
-                    for(int k =0;k < movieNames.length; k++){
-                        System.out.println("seats for movie "+movieNames[k]);
-                        for(int i =0;i < MaxRows; i++){
-                            for(int j=0;j<MaxColumns;j++){
-                                System.out.print(seats[k][i][j]);
-                            }
-                            System.out.println();
-                        }
+                    System.out.println("-----Display Seats-----");
+
+                    for(int i = 0; i < movieNames.length; i++){
+                        System.out.println((i + 1) + ". " + movieNames[i]);
                     }
+
+                    int selectedMovie = readInt("Choose Movie:") - 1;
+
+                    if(selectedMovie < 0 || selectedMovie >= movieNames.length){
+                        System.out.println("Invalid Movie.");
+                        break;
+                    }
+
+                    System.out.println("Seats for " + movieNames[selectedMovie]);
+
+                    for(int i = 0; i < MaxRows; i++){
+                        for(int j = 0; j < MaxColumns; j++){
+                            System.out.print(seats[selectedMovie][i][j] + " ");
+                        }
+                        System.out.println();
+                    }
+
                     break;
                 case 2:
                     System.out.println("-----Seat Booking-----");
@@ -109,7 +122,6 @@ public class CinemaTicketBookingSystem {
         }while(true);
     }
     public static boolean seat_is_valid(){
-        System.out.println("Choose Movie");
         for(int i=0; i < movieNames.length;i++){
             System.out.print((i+1)+"."+movieNames[i]+" ");
         }
